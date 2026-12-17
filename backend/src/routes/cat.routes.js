@@ -1,0 +1,11 @@
+"use strict";
+Object.defineProperty(exports, "__esModule", { value: true });
+var express_1 = require("express");
+var cat_controller_ts_1 = require("../controller/cat.controller.ts");
+var router = express_1.default.Router();
+router.post("/create", cat_controller_ts_1.createCatController);
+router.get("/search/all", cat_controller_ts_1.searchCatController);
+router.get("/", cat_controller_ts_1.getAllCatsController);
+router.get("/:id", cat_controller_ts_1.getSingleCatController);
+router.post("/recommand", cat_controller_ts_1.recommandCatsController);
+exports.default = router;
