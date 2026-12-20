@@ -1,7 +1,7 @@
 import { McpServer } from "@modelcontextprotocol/server";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import { z } from "zod";
-import { recommendCatsTool } from "./tools/recommendCats.tool.ts";
+import { getAllCatsTool, recommendCatsTool } from "./tools/recommendCats.tool.ts";
 
 
 // create server instance
@@ -33,5 +33,26 @@ server.registerTool(
         }
     },
 );
+server.registerTool(
+    "get_all_cats",
+    {
+        title : "Get All Cats",
+        description : "Get All Cats",
+    },
+    async () =>{
+        const result = await getAllCatsTool();
+        return {
+            content : [
+            {
+                type : "text",
+                text : JSON.stringify(result),
+            }
+        ]
+        }
+    },
+);
 
-console.log("Tiny Cats MCP Running");
+const transporter = new StdioServerTransport();
+await server.connect(transporter);
+
+console.error("Tiny Cats MCP Running");
